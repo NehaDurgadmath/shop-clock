@@ -176,7 +176,7 @@
     root.appendChild(s);
     return s;
   }
-  function logo() { return h('img', { 'class': 'logo', src: 'icons/icon-192.png', alt: '' }); }
+  function logo() { return h('img', { 'class': 'logo', src: 'icon-192.png', alt: '' }); }
   function flashNode() {
     if (!S.flash) return null;
     var f = S.flash; S.flash = null;
@@ -426,7 +426,7 @@
     var d = daysSinceBackup(db);
     var needBackup = db.events.length > 0 && (d === null || d >= 7);
     s.appendChild(h('header', { 'class': 'top' },
-      h('div', { 'class': 'brand' }, h('img', { 'class': 'logo sm', src: 'icons/icon-192.png', alt: '' }),
+      h('div', { 'class': 'brand' }, h('img', { 'class': 'logo sm', src: 'icon-192.png', alt: '' }),
         h('span', { text: db.settings.shop + ' – Manager' })),
       h('button', { 'class': 'btn small', type: 'button', id: 'logout', text: 'Log out', onclick: function () { logout(); } })));
     s.appendChild(h('nav', { 'class': 'tabs' }, TABS.map(function (t) {

@@ -2,10 +2,13 @@
    It only stores the app's own files. Your records are never sent anywhere. */
 var CACHE = 'shopclock-v1-0';
 var FILES = ['./', 'index.html', 'style.css', 'core.js', 'app.js', 'manifest.webmanifest',
-             'icons/icon-192.png', 'icons/apple-touch-icon.png'];
+             'icon-192.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }));
+  /* one missing file must never stop the app from working offline, so add them one by one */
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    return Promise.all(FILES.map(function (f) { return c.add(f)['catch'](function () { /* skip */ }); }));
+  }));
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
